@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WASLA | وصلة — مهارتك تلتقي بفرصتك</title>
+
+  <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#173B57',
+              light: '#1F4E73',
+              dark: '#0F293D',
+            },
+            tealbrand: {
+              DEFAULT: '#20A69A',
+              light: '#29BFB1',
+              dark: '#18857B',
+              soft: '#F0F7F6',
+            },
+          },
+          boxShadow: {
+            card: '0 8px 30px rgba(23, 59, 87, 0.06)',
+            cardHover: '0 14px 36px rgba(23, 59, 87, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Automatic font switching based on active document language */
+    html[lang="ar"] body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Smooth reveal animation for sections */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle grid background for hero */
+    .hero-pattern {
+      background-image: radial-gradient(rgba(32, 166, 154, 0.12) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+    }
+
+    /* Modal animation */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .modal-hidden .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .modal-hidden .modal-panel {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#4A5568] antialiased overflow-x-hidden">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-100 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3 group shrink-0" aria-label="WASLA Home">
+          <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="48" height="48" rx="14" fill="#F0F7F6"/>
+            <!-- Connecting Link / Bridge Motif in Navy & Turquoise -->
+            <path d="M12 29C12 21.8203 17.8203 16 25 16H27" stroke="#173B57" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M36 19C36 26.1797 30.1797 32 23 32H21" stroke="#20A69A" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="3.2" fill="#173B57"/>
+          </svg>
+          <div class="flex flex-col leading-tight">
+            <span class="text-xl font-extrabold text-[#173B57] tracking-tight" data-i18n="brand.name">وصلة <span class="text-[#20A69A] font-bold">| WASLA</span></span>
+            <span class="text-[11px] font-medium text-slate-500 hidden sm:block" data-i18n="brand.sub">سوق رقمي أردني</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#173B57]">
+          <a href="#home" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.home">الرئيسية</a>
+          <a href="#services" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.services">الخدمات</a>
+          <a href="#freelancers" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.freelancers">المستقلون</a>
+          <a href="#how-it-works" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.how">كيف تعمل؟</a>
+          <a href="#join" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.join">انضم إلينا</a>
+          <a href="#about" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.about">من نحن</a>
+          <a href="#contact" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.contact">تواصل معنا</a>
+        </nav>
+
+        <!-- Actions: Language Switcher & Join CTA -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="langToggle" type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#173B57]/15 bg-[#F7FAFC] hover:bg-[#F0F7F6] hover:border-[#20A69A]/40 text-xs sm:text-sm font-bold text-[#173B57] transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-[#20A69A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 000 18M12 3a14.5 14.5 0 010 18"/>
+            </svg>
+            <span id="langToggleLabel">EN</span>
+          </button>
+
+          <a href="#join" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-full bg-[#173B57] hover:bg-[#20A69A] text-white text-sm font-bold transition-colors shadow-sm" data-i18n="nav.cta">
+            انضم لوصلة
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-xl text-[#173B57] hover:bg-[#F0F7F6] transition-colors" aria-label="Toggle Menu">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-lg">
+      <nav class="px-4 py-4 flex flex-col gap-2 text-sm font-semibold text-[#173B57]">
+        <a href="#home" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-[#F0F7F6]" data-i18n="nav.home">الرئيسية</a>
+        <a href="#services" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-[#F0F7F6]" data-i18n="nav.services">الخدمات</a>
+        <a href="#freelancers" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-[#F0F7F6]" data-i18n="nav.freelancers">المستقلون</a>
+        <a href="#how-it-works" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-[#F0F7F6]" data-i18n="nav.how">كيف تعمل؟</a>
+        <a href="#join" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-[#F0F7F6]" data-i18n="nav.join">انضم إلينا</a>
+        <a href="#about" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-[#F0F7F6]" data-i18n="nav.about">من نحن</a>
+        <a href="#contact" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-[#F0F7F6]" data-i18n="nav.contact">تواصل معنا</a>
+        <a href="#join" class="mobile-link mt-2 text-center px-4 py-3 rounded-xl bg-[#173B57] text-white font-bold" data-i18n="nav.cta">انضم لوصلة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-[#F0F7F6] via-[#F7FAFC] to-white hero-pattern pt-12 pb-16 lg:pt-20 lg:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Hero Text Content -->
+          <div class="lg:col-span-7 space-y-6 reveal visible">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#20A69A]/30 shadow-sm text-xs sm:text-sm font-bold text-[#173B57]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#20A69A] animate-pulse"></span>
+              <span data-i18n="hero.badge">سوق رقمي أردني للمستقلين والمشاريع</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#173B57] leading-tight" data-i18n="hero.title">
+              نربط مشاريعك الصغيرة بأفضل المواهب في التصميم الجرافيكي والتسويق الرقمي
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#4A5568] max-w-2xl leading-relaxed" data-i18n="hero.subtitle">
+              وصلة… مهارتك تلتقي بفرصتك. منصة إلكترونية تجمع أصحاب المشاريع الصغيرة والمتوسطة في الأردن مع المستقلين المتخصصين بأسعار واضحة وتجربة سلسة.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#20A69A] hover:bg-[#18857B] text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all">
+                <span data-i18n="hero.ctaServices">استكشف الخدمات</span>
+                <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+              </a>
+              <a href="#join" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-[#173B57] text-[#173B57] hover:text-white border-2 border-[#173B57] font-bold text-sm sm:text-base transition-all" data-i18n="hero.ctaJoin">
+                انضم إلى وصلة
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Visual Composition (No fake ratings/testimonials) -->
+          <div class="lg:col-span-5 reveal visible">
+            <div class="relative mx-auto max-w-md">
+              <!-- Decorative ambient glow -->
+              <div class="absolute -inset-4 bg-gradient-to-tr from-[#20A69A]/20 to-[#173B57]/15 rounded-3xl blur-2xl"></div>
+              
+              <!-- Main Mockup Card -->
+              <div class="relative bg-white rounded-3xl p-6 shadow-card border border-slate-100 space-y-5">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-[#173B57] text-white flex items-center justify-center">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-bold text-[#173B57] text-sm" data-i18n="hero.card1Title">تصميم هوية بصرية</p>
+                      <p class="text-xs text-slate-500" data-i18n="hero.card1Cat">تصميم جرافيكي</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-[#F0F7F6] text-[#173B57] font-extrabold text-sm">35 JOD</span>
+                </div>
+
+                <!-- Second Preview Row -->
+                <div class="flex items-center justify-between bg-[#F7FAFC] p-4 rounded-2xl border border-slate-100">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#20A69A]/15 text-[#20A69A] flex items-center justify-center">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-bold text-[#173B57] text-sm" data-i18n="hero.card2Title">إعداد حملة تسويقية</p>
+                      <p class="text-xs text-slate-500" data-i18n="hero.card2Cat">تسويق رقمي</p>
+                    </div>
+                  </div>
+                  <span class="font-extrabold text-[#20A69A] text-sm">55 JOD</span>
+                </div>
+
+                <!-- Connection Highlight Footer inside Card -->
+                <div class="rounded-2xl bg-gradient-to-r from-[#173B57] to-[#1F4E73] p-4 text-white flex items-center justify-between">
+                  <div>
+                    <p class="text-xs text-tealbrand-light font-semibold" data-i18n="hero.cardFooterTag">نموذج عمل شفاف</p>
+                    <p class="text-sm font-bold mt-0.5" data-i18n="hero.cardFooterTitle">ربط مباشر بين المشاريع والمستقلين</p>
+                  </div>
+                  <div class="w-9 h-9 rounded-full bg-[#20A69A] flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Featured Services Strip -->
+        <div class="mt-14 grid sm:grid-cols-3 gap-4 reveal visible">
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#F0F7F6] text-[#20A69A] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-[#173B57] text-sm" data-i18n="strip.1Title">تصميم الشعارات والهوية</h3>
+              <p class="text-xs text-slate-500 mt-0.5" data-i18n="strip.1Sub">تبدأ من 25 د.أ</p>
+            </div>
+          </div>
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#F0F7F6] text-[#173B57] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-[#173B57] text-sm" data-i18n="strip.2Title">محتوى السوشيال ميديا</h3>
+              <p class="text-xs text-slate-500 mt-0.5" data-i18n="strip.2Sub">تبدأ من 5 د.أ</p>
+            </div>
+          </div>
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#F0F7F6] text-[#20A69A] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-[#173B57] text-sm" data-i18n="strip.3Title">الحملات وإدارة الحسابات</h3>
+              <p class="text-xs text-slate-500 mt-0.5" data-i18n="strip.3Sub">تبدأ من 55 د.أ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#F0F7F6] text-[#20A69A] text-xs font-bold mb-3" data-i18n="services.eyebrow">باقاتنا المعتمدة</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#173B57]" data-i18n="services.title">الخدمات والأسعار</h2>
+          <p class="mt-3 text-[#4A5568] text-sm sm:text-base" data-i18n="services.subtitle">
+            خدمات متخصصة في التصميم الجرافيكي والتسويق الرقمي بأسعار تقديرية أولية بالدينار الأردني تناسب المشاريع الصغيرة والمتوسطة.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 reveal">
+          <button type="button" data-filter="all" class="service-filter active px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-[#173B57] text-white shadow-sm cursor-pointer" data-i18n="services.filterAll">
+            الكل (6)
+          </button>
+          <button type="button" data-filter="design" class="service-filter px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-[#F7FAFC] text-[#173B57] hover:bg-[#F0F7F6] border border-slate-200 cursor-pointer" data-i18n="services.filterDesign">
+            تصميم جرافيكي
+          </button>
+          <button type="button" data-filter="marketing" class="service-filter px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-[#F7FAFC] text-[#173B57] hover:bg-[#F0F7F6] border border-slate-200 cursor-pointer" data-i18n="services.filterMarketing">
+            تسويق رقمي
+          </button>
+        </div>
+
+        <!-- Services Grid (Populated via JS for seamless bilingual switching) -->
+        <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal"></div>
+
+        <!-- Subtle Pricing Disclaimer -->
+        <p class="mt-8 text-center text-xs text-slate-500 max-w-2xl mx-auto" data-i18n="services.disclaimer">
+          ملاحظة: الأسعار المعروضة هي تقديرات أولية بالدينار الأردني (JOD) لأغراض نموذج الأعمال وقد تتغير حسب نطاق العمل النهائي. لا توجد رسوم عمولة إضافية على صاحب المشروع.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== FREELANCERS SECTION ==================== -->
+    <section id="freelancers" class="py-20 bg-[#F7FAFC] border-y border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white text-[#173B57] border border-slate-200 text-xs font-bold mb-3" data-i18n="freelancers.eyebrow">المواهب المتخصصة</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#173B57]" data-i18n="freelancers.title">المستقلون في وصلة</h2>
+          <p class="mt-3 text-[#4A5568] text-sm sm:text-base" data-i18n="freelancers.subtitle">
+            استكشف مهارات ومجالات عمل المستقلين في التصميم الجرافيكي والتسويق الرقمي داخل الأردن.
+          </p>
+        </div>
+
+        <!-- Clear Demo Data Notice -->
+        <div class="max-w-2xl mx-auto mb-10 rounded-2xl bg-[#F0F7F6] border border-[#20A69A]/30 px-4 py-3 flex items-center justify-center gap-2.5 text-center reveal">
+          <svg class="w-5 h-5 text-[#20A69A] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
+          </svg>
+          <p class="text-xs sm:text-sm font-semibold text-[#173B57]" data-i18n="freelancers.demoNotice">
+            بيانات تجريبية توضيحية (أمثلة وليست ملفات لمستقلين حقيقيين).
+          </p>
+        </div>
+
+        <!-- Freelancers Grid -->
+        <div id="freelancersGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal"></div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS SECTION ==================== -->
+    <section id="how-it-works" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#F0F7F6] text-[#20A69A] text-xs font-bold mb-3" data-i18n="how.eyebrow">آلية بسيطة وواضحة</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#173B57]" data-i18n="how.title">كيف تعمل وصلة؟</h2>
+          <p class="mt-3 text-[#4A5568] text-sm sm:text-base" data-i18n="how.subtitle">
+            خمس خطوات منظمة تربطك بالمستقل المناسب لإنجاز مشروعك باحترافية.
+          </p>
+        </div>
+
+        <div id="stepsContainer" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 reveal"></div>
+      </div>
+    </section>
+
+    <!-- ==================== JOIN US SECTION ==================== -->
+    <section id="join" class="py-20 bg-gradient-to-b from-[#F0F7F6] to-[#F7FAFC] border-y border-slate-100">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white text-[#20A69A] border border-[#20A69A]/25 text-xs font-bold mb-3" data-i18n="join.eyebrow">ابدأ رحلتك معنا</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#173B57]" data-i18n="join.title">انضم إلى وصلة</h2>
+          <p class="mt-3 text-[#4A5568] text-sm sm:text-base" data-i18n="join.subtitle">
+            اختر نوع حسابك وأرسل بياناتك التجريبية لتجربة نموذج التسجيل الأولي.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-card border border-slate-100 p-6 sm:p-10 reveal">
+          <!-- Account Type Tabs -->
+          <div class="grid grid-cols-2 gap-3 p-1.5 rounded-2xl bg-[#F7FAFC] border border-slate-200 mb-8 max-w-md mx-auto">
+            <button type="button" id="tabBusiness" class="join-tab py-3 px-4 rounded-xl text-sm font-bold transition-all bg-[#173B57] text-white shadow-sm cursor-pointer" data-i18n="join.tabBusiness">
+              صاحب مشروع
+            </button>
+            <button type="button" id="tabFreelancer" class="join-tab py-3 px-4 rounded-xl text-sm font-bold transition-all text-[#173B57] hover:bg-white/70 cursor-pointer" data-i18n="join.tabFreelancer">
+              مستقل
+            </button>
+          </div>
+
+          <!-- Business Owner Demo Form -->
+          <form id="formBusiness" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.fullName">الاسم الكامل</label>
+                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" data-i18n-placeholder="join.phName" placeholder="مثال: أحمد خليل" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.bizName">اسم المشروع / النشاط التجاري</label>
+                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" data-i18n-placeholder="join.phBiz" placeholder="مثال: متجر سدر للقهوة" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.email">البريد الإلكتروني</label>
+                <input type="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" placeholder="name@example.com" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.phone">رقم الهاتف</label>
+                <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" placeholder="+962 7X XXX XXXX" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.neededService">الخدمة المطلوبة</label>
+              <select class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" id="bizServiceSelect">
+                <!-- Options populated by JS -->
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.notes">ملاحظات إضافية</label>
+              <textarea rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" data-i18n-placeholder="join.phNotes" placeholder="أخبرنا باختصار عن احتياجات مشروعك..."></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#173B57] hover:bg-[#20A69A] text-white font-bold text-sm sm:text-base transition-colors shadow-sm cursor-pointer" data-i18n="join.submitBiz">
+              إرسال طلب التسجيل (تجريبي)
+            </button>
+          </form>
+
+          <!-- Freelancer Demo Form -->
+          <form id="formFreelancer" class="space-y-5 hidden">
+            <!-- Transparent 85% Share Note for Freelancers -->
+            <div class="rounded-2xl bg-[#F0F7F6] border border-[#20A69A]/35 p-4 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-[#20A69A] text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-[#173B57]" data-i18n="join.shareNote">
+                يحصل المستقل على 85% من قيمة كل طلب مكتمل عبر المنصة.
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.fullName">الاسم الكامل</label>
+                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" data-i18n-placeholder="join.phName" placeholder="مثال: سارة محمود" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.specialty">التخصص الرئيسي</label>
+                <select class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition">
+                  <option data-i18n="services.filterDesign">تصميم جرافيكي</option>
+                  <option data-i18n="services.filterMarketing">تسويق رقمي</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.skills">المهارات الأساسية</label>
+                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" data-i18n-placeholder="join.phSkills" placeholder="مثال: Photoshop, Illustrator, Branding" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.portfolio">رابط معرض الأعمال</label>
+                <input type="url" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" placeholder="https://behance.net/yourname" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.email">البريد الإلكتروني</label>
+                <input type="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" placeholder="name@example.com" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.phone">رقم الهاتف</label>
+                <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" placeholder="+962 7X XXX XXXX" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.bio">نبذة تعريفية مختصرة</label>
+              <textarea rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" data-i18n-placeholder="join.phBio" placeholder="عرّفنا بخبرتك والمجالات التي تبدع فيها..."></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#20A69A] hover:bg-[#18857B] text-white font-bold text-sm sm:text-base transition-colors shadow-sm cursor-pointer" data-i18n="join.submitFree">
+              إرسال طلب الانضمام كمستقل (تجريبي)
+            </button>
+          </form>
+
+          <!-- Demo Feedback Box -->
+          <div id="joinFeedback" class="hidden mt-6 rounded-2xl bg-[#F0F7F6] border border-[#20A69A] p-4 text-sm text-[#173B57]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT US SECTION ==================== -->
+    <section id="about" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center reveal">
+          <div class="lg:col-span-5 space-y-5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#F0F7F6] text-[#20A69A] text-xs font-bold" data-i18n="about.eyebrow">من نحن</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#173B57] leading-tight" data-i18n="about.title">
+              وصلة: جسر يربط الإبداع الأردني باحتياجات السوق
+            </h2>
+            <p class="text-[#4A5568] leading-relaxed text-sm sm:text-base" data-i18n="about.desc">
+              وصلة (WASLA) هي منصة رقمية ناشئة في المملكة الأردنية الهاشمية تهدف إلى تسهيل وصول المشاريع الصغيرة والمتوسطة إلى خدمات التصميم الجرافيكي والتسويق الرقمي بأسعار مناسبة، وفي الوقت ذاته فتح أبواب فرص العمل أمام المستقلين المبدعين لعرض مهاراتهم والوصول إلى عملاء جدد.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+            <!-- Vision Card -->
+            <div class="bg-[#F7FAFC] rounded-3xl p-6 border border-slate-100">
+              <div class="w-11 h-11 rounded-2xl bg-[#173B57] text-white flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-[#173B57] mb-2" data-i18n="about.visionTitle">رؤيتنا</h3>
+              <p class="text-sm text-[#4A5568] leading-relaxed" data-i18n="about.visionDesc">
+                أن نكون الوجهة الرقمية الأولى في الأردن التي تجمع بين أصحاب المشاريع الناشئة والمستقلين المتميزين في بيئة مهنية موثوقة وسهلة الاستخدام.
+              </p>
+            </div>
+
+            <!-- Mission Card -->
+            <div class="bg-[#F7FAFC] rounded-3xl p-6 border border-slate-100">
+              <div class="w-11 h-11 rounded-2xl bg-[#20A69A] text-white flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-[#173B57] mb-2" data-i18n="about.missionTitle">رسالتنا</h3>
+              <p class="text-sm text-[#4A5568] leading-relaxed" data-i18n="about.missionDesc">
+                تمكين المشاريع الصغيرة من الحصول على خدمات تصميم وتسويق عالية الجودة بميزانيات مناسبة، ومساعدة المستقلين على تحويل مهاراتهم إلى فرص حقيقية.
+              </p>
+            </div>
+
+            <!-- Value Propositions -->
+            <div class="sm:col-span-2 bg-[#F0F7F6] rounded-3xl p-6 border border-[#20A69A]/25">
+              <h3 class="font-bold text-[#173B57] mb-4" data-i18n="about.valuesTitle">لماذا وصلة؟</h3>
+              <div class="grid sm:grid-cols-3 gap-4 text-sm">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 mt-2 rounded-full bg-[#20A69A] shrink-0"></span>
+                  <span class="text-[#173B57] font-semibold" data-i18n="about.val1">أسعار واضحة ومناسبة للمشاريع الصغيرة</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 mt-2 rounded-full bg-[#20A69A] shrink-0"></span>
+                  <span class="text-[#173B57] font-semibold" data-i18n="about.val2">منصة واحدة تجمع التخصصات والمواهب</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 mt-2 rounded-full bg-[#20A69A] shrink-0"></span>
+                  <span class="text-[#173B57] font-semibold" data-i18n="about.val3">نموذج عمولة واضح ومنصف للمستقلين</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT US SECTION ==================== -->
+    <section id="contact" class="py-20 bg-[#F7FAFC] border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white text-[#20A69A] border border-slate-200 text-xs font-bold mb-3" data-i18n="contact.eyebrow">نسعد بتواصلك</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#173B57]" data-i18n="contact.title">تواصل معنا</h2>
+          <p class="mt-3 text-[#4A5568] text-sm sm:text-base" data-i18n="contact.subtitle">
+            هل لديك استفسار عن المشروع أو الخدمات؟ راسلنا عبر النموذج التجريبي أو قنوات التواصل أدناه.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 reveal">
+          <!-- Contact Info & Editable Placeholders -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-100 space-y-6">
+              <div>
+                <p class="text-xs font-bold text-[#20A69A] mb-1" data-i18n="contact.emailLabel">البريد الإلكتروني (قابل للتعديل لاحقًا)</p>
+                <a href="mailto:hello@wasla.jo" class="text-base font-extrabold text-[#173B57] hover:text-[#20A69A] transition-colors">hello@wasla.jo</a>
+              </div>
+
+              <div>
+                <p class="text-xs font-bold text-[#20A69A] mb-2" data-i18n="contact.waLabel">واتساب (رابط تجريبي قابل للتعديل)</p>
+                <a href="https://wa.me/962700000000" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#20A69A] hover:bg-[#18857B] text-white font-bold text-sm transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                  </svg>
+                  <span data-i18n="contact.waBtn">تواصل عبر واتساب</span>
+                </a>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100">
+                <p class="text-xs font-bold text-slate-500 mb-3" data-i18n="contact.socialLabel">حسابات التواصل الاجتماعي (روابط مخصصة للإضافة لاحقًا)</p>
+                <div class="flex items-center gap-3">
+                  <a href="#contact" title="Instagram Placeholder" class="w-10 h-10 rounded-xl bg-[#F0F7F6] hover:bg-[#173B57] text-[#173B57] hover:text-white flex items-center justify-center transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+                    </svg>
+                  </a>
+                  <a href="#contact" title="Facebook Placeholder" class="w-10 h-10 rounded-xl bg-[#F0F7F6] hover:bg-[#173B57] text-[#173B57] hover:text-white flex items-center justify-center transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                    </svg>
+                  </a>
+                  <a href="#contact" title="TikTok Placeholder" class="w-10 h-10 rounded-xl bg-[#F0F7F6] hover:bg-[#173B57] text-[#173B57] hover:text-white flex items-center justify-center transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Demo Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-100 space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="contact.name">الاسم</label>
+                  <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" data-i18n-placeholder="join.phName" placeholder="الاسم الكامل" />
+                </div>
+                <div>
+                  <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="join.email">البريد الإلكتروني</label>
+                  <input type="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" placeholder="name@example.com" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="contact.subject">الموضوع</label>
+                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" data-i18n-placeholder="contact.phSubject" placeholder="استفسار عن خدمات وصلة" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-[#173B57] mb-1.5" data-i18n="contact.message">الرسالة</label>
+                <textarea rows="4" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] focus:ring-2 focus:ring-[#20A69A]/20 outline-none text-sm transition" data-i18n-placeholder="contact.phMessage" placeholder="اكتب رسالتك هنا..."></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#173B57] hover:bg-[#20A69A] text-white font-bold text-sm transition-colors shadow-sm cursor-pointer" data-i18n="contact.send">
+                إرسال الرسالة (تجريبي)
+              </button>
+              <div id="contactFeedback" class="hidden rounded-2xl bg-[#F0F7F6] border border-[#20A69A] p-4 text-sm text-[#173B57]"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#173B57] text-white pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="48" height="48" rx="14" fill="rgba(255,255,255,0.1)"/>
+              <path d="M12 29C12 21.8203 17.8203 16 25 16H27" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M36 19C36 26.1797 30.1797 32 23 32H21" stroke="#20A69A" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="3.2" fill="#FFFFFF"/>
+            </svg>
+            <span class="text-xl font-extrabold" data-i18n="brand.name">وصلة <span class="text-[#20A69A] font-bold">| WASLA</span></span>
+          </div>
+          <p class="text-sm text-slate-300 max-w-sm" data-i18n="footer.tagline">وصلة… مهارتك تلتقي بفرصتك.</p>
+        </div>
+
+        <div class="md:col-span-7 flex flex-wrap gap-x-8 gap-y-3 items-center md:justify-end text-sm font-medium text-slate-200">
+          <a href="#home" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.home">الرئيسية</a>
+          <a href="#services" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.services">الخدمات</a>
+          <a href="#freelancers" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.freelancers">المستقلون</a>
+          <a href="#how-it-works" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.how">كيف تعمل؟</a>
+          <a href="#join" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.join">انضم إلينا</a>
+          <a href="#about" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.about">من نحن</a>
+          <a href="#contact" class="hover:text-[#20A69A] transition-colors" data-i18n="nav.contact">تواصل معنا</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+        <p data-i18n="footer.copy">© 2026 WASLA | وصلة — جميع الحقوق محفوظة.</p>
+        <p class="text-center sm:text-end text-slate-400" data-i18n="footer.note">
+          نسخة أولية (Front-end Prototype) ببيانات تجريبية؛ التسجيل والدفع وإدارة الطلبات تتطلب ربطًا تقنيًا لاحقًا.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ORDER MODAL ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-hidden pointer-events-none" aria-hidden="true">
+    <div class="modal-backdrop fixed inset-0 bg-[#0F293D]/60 backdrop-blur-sm" data-close-modal="orderModal"></div>
+    <div class="modal-panel relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden pointer-events-auto">
+      <div class="bg-[#173B57] text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base sm:text-lg" data-i18n="modal.orderTitle">طلب خدمة (محاكاة تجريبية)</h3>
+        <button type="button" data-close-modal="orderModal" class="p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 max-h-[80vh] overflow-y-auto">
+        <div class="mb-5 rounded-xl bg-[#F0F7F6] border border-[#20A69A]/30 px-4 py-2.5 text-xs font-semibold text-[#173B57]" data-i18n="modal.demoBanner">
+          تنويه: هذه محاكاة تجريبية فقط. معالجة الطلبات والدفع الفعلي تتطلب ربطًا بنظام خلفي لاحقًا.
+        </div>
+
+        <form id="orderForm" class="space-y-4">
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-[#F7FAFC] border border-slate-200">
+            <div>
+              <p class="text-xs text-slate-500 font-semibold" data-i18n="modal.selectedService">الخدمة المختارة</p>
+              <p id="orderServiceName" class="font-extrabold text-[#173B57]"></p>
+            </div>
+            <span id="orderServicePrice" class="px-3 py-1 rounded-full bg-[#20A69A]/15 text-[#173B57] font-extrabold text-sm"></span>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-[#173B57] mb-1" data-i18n="modal.chooseFreelancer">اختر مستقلًا (بيانات تجريبية)</label>
+            <select id="orderFreelancerSelect" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] outline-none text-sm"></select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-[#173B57] mb-1" data-i18n="modal.yourName">اسمك الكامل</label>
+            <input type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] outline-none text-sm" data-i18n-placeholder="join.phName" placeholder="الاسم الكامل" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-[#173B57] mb-1" data-i18n="modal.projectDetails">تفاصيل الطلب</label>
+            <textarea rows="3" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F7FAFC] focus:bg-white focus:border-[#20A69A] outline-none text-sm" data-i18n-placeholder="modal.phDetails" placeholder="اشرح فكرة مشروعك والمتطلبات الأساسية..."></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#20A69A] hover:bg-[#18857B] text-white font-bold text-sm transition-colors cursor-pointer" data-i18n="modal.submitOrder">
+            تأكيد الطلب التجريبي
+          </button>
+        </form>
+
+        <div id="orderFeedback" class="hidden mt-4 rounded-xl bg-[#F0F7F6] border border-[#20A69A] p-4 text-sm text-[#173B57] font-semibold"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FREELANCER PROFILE MODAL ==================== -->
+  <div id="profileModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-hidden pointer-events-none" aria-hidden="true">
+    <div class="modal-backdrop fixed inset-0 bg-[#0F293D]/60 backdrop-blur-sm" data-close-modal="profileModal"></div>
+    <div class="modal-panel relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden pointer-events-auto">
+      <div class="bg-gradient-to-r from-[#173B57] to-[#1F4E73] text-white px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div id="profileModalAvatar" class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center font-extrabold text-lg"></div>
+          <div>
+            <h3 id="profileModalName" class="font-extrabold text-lg"></h3>
+            <p id="profileModalMeta" class="text-xs text-tealbrand-light font-semibold"></p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="profileModal" class="p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <p class="text-xs font-semibold text-[#173B57] bg-[#F0F7F6] px-3 py-2 rounded-xl border border-[#20A69A]/30" data-i18n="freelancers.demoNotice">
+          بيانات تجريبية توضيحية (أمثلة وليست ملفات لمستقلين حقيقيين).
+        </p>
+
+        <div>
+          <h4 class="text-sm font-bold text-[#173B57] mb-1.5" data-i18n="modal.bioLabel">نبذة تعريفية</h4>
+          <p id="profileModalBio" class="text-sm text-[#4A5568] leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-[#173B57] mb-2" data-i18n="modal.skillsLabel">المهارات</h4>
+          <div id="profileModalSkills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-[#173B57] mb-2" data-i18n="modal.portfolioLabel">نماذج أعمال (توضيحية)</h4>
+          <div id="profileModalPortfolio" class="grid grid-cols-2 gap-3"></div>
+        </div>
+
+        <button type="button" id="profileRequestBtn" class="w-full py-3 rounded-xl bg-[#173B57] hover:bg-[#20A69A] text-white font-bold text-sm transition-colors cursor-pointer" data-i18n="modal.requestFromFreelancer">
+          طلب خدمة من هذا المستقل
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // Current Language State (Default: Arabic RTL)
+    let currentLang = 'ar';
+    let currentFilter = 'all';
+
+    // Exact 6 Services (Graphic Design & Digital Marketing only)
+    const servicesData = [
+      {
+        id: 'logo',
+        category: 'design',
+        price: 25,
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>',
+        ar: {
+          title: 'تصميم شعار',
+          desc: 'شعار احترافي يعكس هوية مشروعك ويميزك في السوق.',
+          note: 'حسب حجم العمل والتعقيد',
+        },
+        en: {
+          title: 'Logo Design',
+          desc: 'A professional logo that reflects your brand identity and stands out.',
+          note: 'Based on scope & complexity',
+        },
+      },
+      {
+        id: 'identity',
+        category: 'design',
+        price: 35,
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88"/>',
+        ar: {
+          title: 'تصميم هوية بصرية',
+          desc: 'تناسق ألوان وخطوط وعناصر بصرية تمنح علامتك طابعًا متكاملًا.',
+          note: 'حسب العناصر المطلوبة',
+        },
+        en: {
+          title: 'Visual Identity Design',
+          desc: 'Cohesive colors, typography, and brand elements for a unified presence.',
+          note: 'Based on required elements',
+        },
+      },
+      {
+        id: 'post',
+        category: 'design',
+        price: 5,
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25z"/>',
+        ar: {
+          title: 'تصميم منشور سوشيال ميديا',
+          desc: 'منشور جذاب ومتوافق مع منصات التواصل الاجتماعي لرفع التفاعل.',
+          note: 'حسب التصميم والجهد',
+        },
+        en: {
+          title: 'Social Media Post Design',
+          desc: 'Eye-catching post tailored for social platforms to boost engagement.',
+          note: 'Based on design effort',
+        },
+      },
+      {
+        id: 'management',
+        category: 'marketing',
+        price: 65,
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>',
+        ar: {
+          title: 'إدارة حسابات التواصل شهريًا',
+          desc: 'تنظيم وجدولة المحتوى ومتابعة التفاعل لحسابات مشروعك طوال الشهر.',
+          note: 'حسب نطاق الإدارة وعدد المنصات',
+        },
+        en: {
+          title: 'Monthly Social Media Management',
+          desc: 'Content scheduling, planning, and engagement tracking across the month.',
+          note: 'Based on scope & platforms',
+        },
+      },
+      {
+        id: 'campaign',
+        category: 'marketing',
+        price: 55,
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>',
+        ar: {
+          title: 'إعداد حملة تسويقية',
+          desc: 'تخطيط وإعداد حملة تسويقية رقمية مستهدفة لتعزيز انتشار مشروعك.',
+          note: 'حسب متطلبات الحملة',
+        },
+        en: {
+          title: 'Marketing Campaign Setup',
+          desc: 'Targeted digital campaign planning and setup to grow your reach.',
+          note: 'Based on campaign requirements',
+        },
+      },
+      {
+        id: 'adset',
+        category: 'design',
+        price: 20,
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M6 6.878V6a2.25 2.25 0 012.25-2.25h7.5A2.25 2.25 0 0118 6v.878m-12 0c.235-.083.487-.128.75-.128h10.5c.263 0 .515.045.75.128m-12 0A2.25 2.25 0 004.5 9v.878m13.5-3A2.25 2.25 0 0119.5 9v.878m0 0a2.246 2.246 0 00-.75-.128H5.25c-.263 0-.515.045-.75.128m15 0A2.25 2.25 0 0121 12v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6c0-.98.626-1.813 1.5-2.122"/>',
+        ar: {
+          title: 'تصميم مجموعة إعلانات',
+          desc: 'باقة متناسقة من التصاميم الإعلانية المجهزة للحملات الرقمية.',
+          note: 'حسب عدد التصاميم',
+        },
+        en: {
+          title: 'Ad Set Design',
+          desc: 'A coordinated bundle of digital ad visuals ready for campaigns.',
+          note: 'Based on number of designs',
+        },
+      },
+    ];
+
+    // 6 Illustrative Demo Freelancers (Explicitly labeled as sample profiles)
+    const freelancersData = [
+      {
+        id: 'f1',
+        initials: 'RM',
+        gradient: 'from-[#173B57] to-[#20A69A]',
+        skills: ['Branding', 'Illustrator', 'Logo Design'],
+        ar: {
+          name: 'راما منصور',
+          role: 'مصممة جرافيك وهوية بصرية',
+          city: 'عمّان',
+          bio: 'مثال توضيحي لمستقلة متخصصة في بناء الشعارات والهويات البصرية للمشاريع الناشئة والمتاجر الصغيرة.',
+          portfolio: ['هوية بصرية لمتجر قهوة', 'شعار علامة عطور محلية'],
+        },
+        en: {
+          name: 'Rama Mansour',
+          role: 'Graphic & Brand Identity Designer',
+          city: 'Amman',
+          bio: 'Sample profile of a freelancer specializing in logos and visual identities for startups and small shops.',
+          portfolio: ['Coffee Shop Brand Identity', 'Local Perfume Logo'],
+        },
+      },
+      {
+        id: 'f2',
+        initials: 'YK',
+        gradient: 'from-[#20A69A] to-[#173B57]',
+        skills: ['Meta Ads', 'Strategy', 'Campaigns'],
+        ar: {
+          name: 'يزن الخطيب',
+          role: 'مختص تسويق رقمي وحملات',
+          city: 'إربد',
+          bio: 'مثال توضيحي لمختص في إعداد الحملات الإعلانية وتحليل الجمهور المستهدف للمشاريع الصغيرة.',
+          portfolio: ['خطة حملة إطلاق متجر', 'تحسين إعلانات إنستغرام'],
+        },
+        en: {
+          name: 'Yazan Al-Khateeb',
+          role: 'Digital Marketing & Campaign Specialist',
+          city: 'Irbid',
+          bio: 'Sample profile focused on setting up ad campaigns and audience targeting for small businesses.',
+          portfolio: ['Store Launch Campaign Plan', 'Instagram Ads Optimization'],
+        },
+      },
+      {
+        id: 'f3',
+        initials: 'LN',
+        gradient: 'from-[#173B57] to-[#1F4E73]',
+        skills: ['Social Media', 'Canva', 'Photoshop'],
+        ar: {
+          name: 'لينا ناصر',
+          role: 'مصممة محتوى سوشيال ميديا',
+          city: 'عمّان',
+          bio: 'مثال توضيحي لمصممة تركز على صناعة قوالب ومنشورات جذابة ومتناسقة لمنصات التواصل.',
+          portfolio: ['سلسلة منشورات لمطعم', 'مجموعة إعلانات موسمية'],
+        },
+        en: {
+          name: 'Lina Nasser',
+          role: 'Social Media Visual Designer',
+          city: 'Amman',
+          bio: 'Sample profile focused on crafting cohesive, engaging social media posts and ad sets.',
+          portfolio: ['Restaurant Post Series', 'Seasonal Ad Bundle'],
+        },
+      },
+      {
+        id: 'f4',
+        initials: 'OT',
+        gradient: 'from-[#18857B] to-[#173B57]',
+        skills: ['Content Plan', 'Scheduling', 'Copywriting'],
+        ar: {
+          name: 'عمر طه',
+          role: 'مدير حسابات تواصل اجتماعي',
+          city: 'الزرقاء',
+          bio: 'مثال توضيحي لمدير حسابات يساعد المشاريع على تنظيم خطة النشر الشهرية والتفاعل مع الجمهور.',
+          portfolio: ['خطة محتوى شهرية لمخبز', 'إدارة حساب أكاديمية تدريبية'],
+        },
+        en: {
+          name: 'Omar Taha',
+          role: 'Social Media Account Manager',
+          city: 'Zarqa',
+          bio: 'Sample profile helping businesses organize monthly posting calendars and audience engagement.',
+          portfolio: ['Monthly Bakery Content Plan', 'Training Academy Account'],
+        },
+      },
+      {
+        id: 'f5',
+        initials: 'DA',
+        gradient: 'from-[#173B57] to-[#20A69A]',
+        skills: ['Ad Creatives', 'Typography', 'Layout'],
+        ar: {
+          name: 'دانا أبو زيد',
+          role: 'مصممة إعلانات رقمية',
+          city: 'عمّان',
+          bio: 'مثال توضيحي لمصممة متخصصة في تجهيز مجموعات الإعلانات الرقمية بمقاسات متعددة.',
+          portfolio: ['مجموعة إعلانات تطبيق توصيل', 'تصاميم عروض نهاية الموسم'],
+        },
+        en: {
+          name: 'Dana Abu Zaid',
+          role: 'Digital Ad Creative Designer',
+          city: 'Amman',
+          bio: 'Sample profile specializing in preparing multi-format digital ad creative bundles.',
+          portfolio: ['Delivery App Ad Set', 'End-of-Season Promo Visuals'],
+        },
+      },
+      {
+        id: 'f6',
+        initials: 'KS',
+        gradient: 'from-[#20A69A] to-[#1F4E73]',
+        skills: ['Digital Strategy', 'TikTok Ads', 'Analytics'],
+        ar: {
+          name: 'كريم سلامة',
+          role: 'استراتيجي تسويق رقمي',
+          city: 'العقبة',
+          bio: 'مثال توضيحي لمستقل يساعد المشاريع السياحية والتجارية في إعداد خطط التسويق الرقمي.',
+          portfolio: ['إعداد حملة سياحية رقمية', 'استراتيجية محتوى قصير'],
+        },
+        en: {
+          name: 'Kareem Salameh',
+          role: 'Digital Marketing Strategist',
+          city: 'Aqaba',
+          bio: 'Sample profile assisting tourism and retail businesses with digital marketing setup.',
+          portfolio: ['Digital Tourism Campaign', 'Short-Form Content Strategy'],
+        },
+      },
+    ];
+
+    // 5 Steps Data
+    const stepsData = [
+      {
+        num: '01',
+        ar: 'يختار صاحب المشروع الخدمة التي يحتاجها.',
+        en: 'Business owners choose the service they need.',
+      },
+      {
+        num: '02',
+        ar: 'يستعرض المستقلين والخدمات المتاحة.',
+        en: 'Browse available services and freelancers.',
+      },
+      {
+        num: '03',
+        ar: 'يختار المستقل المناسب ويتقدم بطلب الخدمة.',
+        en: 'Select the right freelancer and submit a service request.',
+      },
+      {
+        num: '04',
+        ar: 'ينفذ المستقل العمل وفق المتطلبات المتفق عليها.',
+        en: 'The freelancer delivers the work based on agreed requirements.',
+      },
+      {
+        num: '05',
+        ar: 'تتم متابعة الطلب وتقييم التجربة.',
+        en: 'Track the order and evaluate the experience.',
+      },
+    ];
+
+    // Translation Dictionary
+    const i18n = {
+      ar: {
+        'brand.name': 'وصلة <span class="text-[#20A69A] font-bold">| WASLA</span>',
+        'brand.sub': 'سوق رقمي أردني',
+        'nav.home': 'الرئيسية',
+        'nav.services': 'الخدمات',
+        'nav.freelancers': 'المستقلون',
+        'nav.how': 'كيف تعمل؟',
+        'nav.join': 'انضم إلينا',
+        'nav.about': 'من نحن',
+        'nav.contact': 'تواصل معنا',
+        'nav.cta': 'انضم لوصلة',
+        'hero.badge': 'سوق رقمي أردني للمستقلين والمشاريع',
+        'hero.title': 'نربط مشاريعك الصغيرة بأفضل المواهب في التصميم الجرافيكي والتسويق الرقمي',
+        'hero.subtitle': 'وصلة… مهارتك تلتقي بفرصتك. منصة إلكترونية تجمع أصحاب المشاريع الصغيرة والمتوسطة في الأردن مع المستقلين المتخصصين بأسعار واضحة وتجربة سلسة.',
+        'hero.ctaServices': 'استكشف الخدمات',
+        'hero.ctaJoin': 'انضم إلى وصلة',
+        'hero.card1Title': 'تصميم هوية بصرية',
+        'hero.card1Cat': 'تصميم جرافيكي',
+        'hero.card2Title': 'إعداد حملة تسويقية',
+        'hero.card2Cat': 'تسويق رقمي',
+        'hero.cardFooterTag': 'نموذج عمل شفاف',
+        'hero.cardFooterTitle': 'ربط مباشر بين المشاريع والمستقلين',
+        'strip.1Title': 'تصميم الشعارات والهوية',
+        'strip.1Sub': 'تبدأ من 25 د.أ',
+        'strip.2Title': 'محتوى السوشيال ميديا',
+        'strip.2Sub': 'تبدأ من 5 د.أ',
+        'strip.3Title': 'الحملات وإدارة الحسابات',
+        'strip.3Sub': 'تبدأ من 55 د.أ',
+        'services.eyebrow': 'باقاتنا المعتمدة',
+        'services.title': 'الخدمات والأسعار',
+        'services.subtitle': 'خدمات متخصصة في التصميم الجرافيكي والتسويق الرقمي بأسعار تقديرية أولية بالدينار الأردني تناسب المشاريع الصغيرة والمتوسطة.',
+        'services.filterAll': 'الكل (6)',
+        'services.filterDesign': 'تصميم جرافيكي',
+        'services.filterMarketing': 'تسويق رقمي',
+        'services.orderBtn': 'اطلب الخدمة',
+        'services.disclaimer': 'ملاحظة: الأسعار المعروضة هي تقديرات أولية بالدينار الأردني (JOD) لأغراض نموذج الأعمال وقد تتغير حسب نطاق العمل النهائي. لا توجد رسوم عمولة إضافية على صاحب المشروع.',
+        'freelancers.eyebrow': 'المواهب المتخصصة',
+        'freelancers.title': 'المستقلون في وصلة',
+        'freelancers.subtitle': 'استكشف مهارات ومجالات عمل المستقلين في التصميم الجرافيكي والتسويق الرقمي داخل الأردن.',
+        'freelancers.demoNotice': 'بيانات تجريبية توضيحية (أمثلة وليست ملفات لمستقلين حقيقيين).',
+        'freelancers.viewProfile': 'عرض الملف الشخصي',
+        'how.eyebrow': 'آلية بسيطة وواضحة',
+        'how.title': 'كيف تعمل وصلة؟',
+        'how.subtitle': 'خمس خطوات منظمة تربطك بالمستقل المناسب لإنجاز مشروعك باحترافية.',
+        'join.eyebrow': 'ابدأ رحلتك معنا',
+        'join.title': 'انضم إلى وصلة',
+        'join.subtitle': 'اختر نوع حسابك وأرسل بياناتك التجريبية لتجربة نموذج التسجيل الأولي.',
+        'join.tabBusiness': 'صاحب مشروع',
+        'join.tabFreelancer': 'مستقل',
+        'join.fullName': 'الاسم الكامل',
+        'join.bizName': 'اسم المشروع / النشاط التجاري',
+        'join.email': 'البريد الإلكتروني',
+        'join.phone': 'رقم الهاتف',
+        'join.neededService': 'الخدمة المطلوبة',
+        'join.notes': 'ملاحظات إضافية',
+        'join.submitBiz': 'إرسال طلب التسجيل (تجريبي)',
+        'join.shareNote': 'يحصل المستقل على 85% من قيمة كل طلب مكتمل عبر المنصة.',
+        'join.specialty': 'التخصص الرئيسي',
+        'join.skills': 'المهارات الأساسية',
+        'join.portfolio': 'رابط معرض الأعمال',
+        'join.bio': 'نبذة تعريفية مختصرة',
+        'join.submitFree': 'إرسال طلب الانضمام كمستقل (تجريبي)',
+        'about.eyebrow': 'من نحن',
+        'about.title': 'وصلة: جسر يربط الإبداع الأردني باحتياجات السوق',
+        'about.desc': 'وصلة (WASLA) هي منصة رقمية ناشئة في المملكة الأردنية الهاشمية تهدف إلى تسهيل وصول المشاريع الصغيرة والمتوسطة إلى خدمات التصميم الجرافيكي والتسويق الرقمي بأسعار مناسبة، وفي الوقت ذاته فتح أبواب فرص العمل أمام المستقلين المبدعين لعرض مهاراتهم والوصول إلى عملاء جدد.',
+        'about.visionTitle': 'رؤيتنا',
+        'about.visionDesc': 'أن نكون الوجهة الرقمية الأولى في الأردن التي تجمع بين أصحاب المشاريع الناشئة والمستقلين المتميزين في بيئة مهنية موثوقة وسهلة الاستخدام.',
+        'about.missionTitle': 'رسالتنا',
+        'about.missionDesc': 'تمكين المشاريع الصغيرة من الحصول على خدمات تصميم وتسويق عالية الجودة بميزانيات مناسبة، ومساعدة المستقلين على تحويل مهاراتهم إلى فرص حقيقية.',
+        'about.valuesTitle': 'لماذا وصلة؟',
+        'about.val1': 'أسعار واضحة ومناسبة للمشاريع الصغيرة',
+        'about.val2': 'منصة واحدة تجمع التخصصات والمواهب',
+        'about.val3': 'نموذج عمولة واضح ومنصف للمستقلين',
+        'contact.eyebrow': 'نسعد بتواصلك',
+        'contact.title': 'تواصل معنا',
+        'contact.subtitle': 'هل لديك استفسار عن المشروع أو الخدمات؟ راسلنا عبر النموذج التجريبي أو قنوات التواصل أدناه.',
+        'contact.emailLabel': 'البريد الإلكتروني (قابل للتعديل لاحقًا)',
+        'contact.waLabel': 'واتساب (رابط تجريبي قابل للتعديل)',
+        'contact.waBtn': 'تواصل عبر واتساب',
+        'contact.socialLabel': 'حسابات التواصل الاجتماعي (روابط مخصصة للإضافة لاحقًا)',
+        'contact.name': 'الاسم',
+        'contact.subject': 'الموضوع',
+        'contact.message': 'الرسالة',
+        'contact.send': 'إرسال الرسالة (تجريبي)',
+        'footer.tagline': 'وصلة… مهارتك تلتقي بفرصتك.',
+        'footer.copy': '© 2026 WASLA | وصلة — جميع الحقوق محفوظة.',
+        'footer.note': 'نسخة أولية (Front-end Prototype) ببيانات تجريبية؛ التسجيل والدفع وإدارة الطلبات تتطلب ربطًا تقنيًا لاحقًا.',
+        'modal.orderTitle': 'طلب خدمة (محاكاة تجريبية)',
+        'modal.demoBanner': 'تنويه: هذه محاكاة تجريبية فقط. معالجة الطلبات والدفع الفعلي تتطلب ربطًا بنظام خلفي لاحقًا.',
+        'modal.selectedService': 'الخدمة المختارة',
+        'modal.chooseFreelancer': 'اختر مستقلًا (بيانات تجريبية)',
+        'modal.yourName': 'اسمك الكامل',
+        'modal.projectDetails': 'تفاصيل الطلب',
+        'modal.submitOrder': 'تأكيد الطلب التجريبي',
+        'modal.bioLabel': 'نبذة تعريفية',
+        'modal.skillsLabel': 'المهارات',
+        'modal.portfolioLabel': 'نماذج أعمال (توضيحية)',
+        'modal.requestFromFreelancer': 'طلب خدمة من هذا المستقل',
+        'feedback.join': 'تم استلام بياناتك بنجاح ضمن المحاكاة التجريبية! (تنويه: التسجيل الفعلي يتطلب ربطًا بنظام خلفي لاحقًا).',
+        'feedback.contact': 'شكرًا لتواصلك! تم إرسال رسالتك ضمن النسخة التجريبية بنجاح.',
+        'feedback.order': 'تم تسجيل طلبك التجريبي بنجاح! سيتم ربط الطلبات والدفع الإلكتروني بالنظام الخلفي في المرحلة القادمة.',
+      },
+      en: {
+        'brand.name': 'WASLA <span class="text-[#20A69A] font-bold">| وصلة</span>',
+        'brand.sub': 'Jordanian Digital Marketplace',
+        'nav.home': 'Home',
+        'nav.services': 'Services',
+        'nav.freelancers': 'Freelancers',
+        'nav.how': 'How It Works',
+        'nav.join': 'Join Us',
+        'nav.about': 'About Us',
+        'nav.contact': 'Contact',
+        'nav.cta': 'Join WASLA',
+        'hero.badge': 'Jordanian Digital Marketplace for Freelancers & SMEs',
+        'hero.title': 'Connecting Your Small Business with Top Graphic Design & Digital Marketing Talent',
+        'hero.subtitle': 'WASLA… Where Skills Meet Opportunities. A digital marketplace linking small and medium businesses in Jordan with specialized freelancers at transparent prices.',
+        'hero.ctaServices': 'Explore Services',
+        'hero.ctaJoin': 'Join WASLA',
+        'hero.card1Title': 'Visual Identity Design',
+        'hero.card1Cat': 'Graphic Design',
+        'hero.card2Title': 'Marketing Campaign Setup',
+        'hero.card2Cat': 'Digital Marketing',
+        'hero.cardFooterTag': 'Transparent Model',
+        'hero.cardFooterTitle': 'Direct link between SMEs & freelancers',
+        'strip.1Title': 'Logos & Brand Identity',
+        'strip.1Sub': 'Starting from 25 JOD',
+        'strip.2Title': 'Social Media Content',
+        'strip.2Sub': 'Starting from 5 JOD',
+        'strip.3Title': 'Campaigns & Management',
+        'strip.3Sub': 'Starting from 55 JOD',
+        'services.eyebrow': 'Core Packages',
+        'services.title': 'Services & Pricing',
+        'services.subtitle': 'Specialized graphic design and digital marketing services with preliminary JOD pricing tailored for small and medium businesses.',
+        'services.filterAll': 'All (6)',
+        'services.filterDesign': 'Graphic Design',
+        'services.filterMarketing': 'Digital Marketing',
+        'services.orderBtn': 'Order Service',
+        'services.disclaimer': 'Note: Prices shown are preliminary estimates in Jordanian Dinars (JOD) for business model purposes and may vary by final scope. No extra commission fee is charged to clients.',
+        'freelancers.eyebrow': 'Specialized Talent',
+        'freelancers.title': 'Freelancers on WASLA',
+        'freelancers.subtitle': 'Explore graphic design and digital marketing skills available across Jordan.',
+        'freelancers.demoNotice': 'Sample Demo Profiles (Illustrative examples only, not real freelancers).',
+        'freelancers.viewProfile': 'View Profile',
+        'how.eyebrow': 'Simple & Clear Process',
+        'how.title': 'How It Works',
+        'how.subtitle': 'Five organized steps connecting you with the right freelancer to get your project done.',
+        'join.eyebrow': 'Start Your Journey',
+        'join.title': 'Join WASLA',
+        'join.subtitle': 'Choose your account type and submit the demo form to preview onboarding.',
+        'join.tabBusiness': 'Business Owner',
+        'join.tabFreelancer': 'Freelancer',
+        'join.fullName': 'Full Name',
+        'join.bizName': 'Business / Project Name',
+        'join.email': 'Email Address',
+        'join.phone': 'Phone Number',
+        'join.neededService': 'Needed Service',
+        'join.notes': 'Additional Notes',
+        'join.submitBiz': 'Submit Registration (Demo)',
+        'join.shareNote': 'Freelancers earn 85% of every completed order.',
+        'join.specialty': 'Main Specialty',
+        'join.skills': 'Key Skills',
+        'join.portfolio': 'Portfolio Link',
+        'join.bio': 'Short Bio',
+        'join.submitFree': 'Apply as Freelancer (Demo)',
+        'about.eyebrow': 'About Us',
+        'about.title': 'WASLA: Bridging Jordanian Creativity with Market Needs',
+        'about.desc': 'WASLA is an emerging digital marketplace in Jordan built to make graphic design and digital marketing accessible and affordable for small and medium businesses, while empowering freelancers to showcase their skills and reach new clients.',
+        'about.visionTitle': 'Our Vision',
+        'about.visionDesc': 'To become Jordan’s go-to digital platform connecting growing businesses with skilled freelancers in a trusted, easy-to-use environment.',
+        'about.missionTitle': 'Our Mission',
+        'about.missionDesc': 'Empowering small businesses with quality design and marketing at accessible prices, and helping freelancers turn their skills into real opportunities.',
+        'about.valuesTitle': 'Why WASLA?',
+        'about.val1': 'Clear pricing tailored for small businesses',
+        'about.val2': 'One platform uniting talent & specialties',
+        'about.val3': 'Fair, transparent model for freelancers',
+        'contact.eyebrow': 'Get in Touch',
+        'contact.title': 'Contact Us',
+        'contact.subtitle': 'Have questions about the project or services? Reach out using the demo form or channels below.',
+        'contact.emailLabel': 'Email Address (editable placeholder)',
+        'contact.waLabel': 'WhatsApp (editable demo link)',
+        'contact.waBtn': 'Chat on WhatsApp',
+        'contact.socialLabel': 'Social Media (placeholders for official links)',
+        'contact.name': 'Name',
+        'contact.subject': 'Subject',
+        'contact.message': 'Message',
+        'contact.send': 'Send Message (Demo)',
+        'footer.tagline': 'WASLA… Where Skills Meet Opportunities.',
+        'footer.copy': '© 2026 WASLA | وصلة — All Rights Reserved.',
+        'footer.note': 'Front-end prototype using sample data; registration, payments, and order management require backend integration.',
+        'modal.orderTitle': 'Order Service (Demo Simulation)',
+        'modal.demoBanner': 'Notice: This is a demo simulation only. Actual order processing and payment require backend integration.',
+        'modal.selectedService': 'Selected Service',
+        'modal.chooseFreelancer': 'Select a Freelancer (Demo)',
+        'modal.yourName': 'Your Full Name',
+        'modal.projectDetails': 'Project Details',
+        'modal.submitOrder': 'Confirm Demo Order',
+        'modal.bioLabel': 'About',
+        'modal.skillsLabel': 'Skills',
+        'modal.portfolioLabel': 'Portfolio Samples (Placeholder)',
+        'modal.requestFromFreelancer': 'Request Service from Freelancer',
+        'feedback.join': 'Demo registration submitted! (Note: Live account creation requires backend integration.)',
+        'feedback.contact': 'Thank you! Your demo message has been simulated successfully.',
+        'feedback.order': 'Demo order received! Live order management and payments will be connected to a backend system.',
+      },
+    };
+
+    // Render Services Grid
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      const filtered = currentFilter === 'all'
+        ? servicesData
+        : servicesData.filter((s) => s.category === currentFilter);
+
+      grid.innerHTML = filtered.map((s) => {
+        const t = s[currentLang];
+        const catLabel = s.category === 'design'
+          ? i18n[currentLang]['services.filterDesign']
+          : i18n[currentLang]['services.filterMarketing'];
+        const btnLabel = i18n[currentLang]['services.orderBtn'];
+
+        return `
+          <div class="group bg-white rounded-3xl p-6 border border-slate-100 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-[#F0F7F6] text-[#20A69A] group-hover:bg-[#173B57] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${s.icon}</svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#F7FAFC] text-[#173B57] border border-slate-200 text-[11px] font-bold">${catLabel}</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-[#173B57] mb-2">${t.title}</h3>
+              <p class="text-sm text-[#4A5568] leading-relaxed mb-4">${t.desc}</p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex items-end justify-between gap-3">
+              <div>
+                <p class="text-2xl font-extrabold text-[#173B57]">${s.price} <span class="text-xs font-bold text-[#20A69A]">JOD</span></p>
+                <p class="text-[11px] text-slate-500 mt-0.5">${t.note}</p>
+              </div>
+              <button type="button" onclick="openOrderModal('${s.id}')" class="px-4 py-2.5 rounded-xl bg-[#173B57] hover:bg-[#20A69A] text-white text-xs sm:text-sm font-bold transition-colors shrink-0 cursor-pointer">
+                ${btnLabel}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Also update service select dropdown in Business Owner form
+      const select = document.getElementById('bizServiceSelect');
+      select.innerHTML = servicesData.map((s) => `<option value="${s.id}">${s[currentLang].title} — ${s.price} JOD</option>`).join('');
+    }
+
+    // Render Freelancers Grid
+    function renderFreelancers() {
+      const grid = document.getElementById('freelancersGrid');
+      const viewLabel = i18n[currentLang]['freelancers.viewProfile'];
+
+      grid.innerHTML = freelancersData.map((f) => {
+        const t = f[currentLang];
+        return `
+          <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${f.gradient} text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+                  ${f.initials}
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-[#173B57] text-base">${t.name}</h3>
+                  <p class="text-xs font-semibold text-[#20A69A]">${t.role}</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                    ${t.city}
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                ${f.skills.map((sk) => `<span class="px-2.5 py-1 rounded-lg bg-[#F0F7F6] text-[#173B57] text-[11px] font-bold">${sk}</span>`).join('')}
+              </div>
+            </div>
+            <button type="button" onclick="openProfileModal('${f.id}')" class="w-full py-2.5 rounded-xl border border-[#173B57]/20 bg-[#F7FAFC] hover:bg-[#173B57] hover:text-white text-[#173B57] text-sm font-bold transition-colors cursor-pointer">
+              ${viewLabel}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Populate Order Modal freelancer select
+      const orderSelect = document.getElementById('orderFreelancerSelect');
+      orderSelect.innerHTML = freelancersData.map((f) => `<option value="${f.id}">${f[currentLang].name} — ${f[currentLang].role}</option>`).join('');
+    }
+
+    // Render 5-Step Timeline
+    function renderSteps() {
+      const container = document.getElementById('stepsContainer');
+      container.innerHTML = stepsData.map((st) => `
+        <div class="relative bg-[#F7FAFC] hover:bg-[#F0F7F6] rounded-3xl p-5 border border-slate-100 transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-[#173B57] text-[#20A69A] font-extrabold text-sm flex items-center justify-center mb-4 shadow-sm">
+            ${st.num}
+          </div>
+          <p class="text-sm font-bold text-[#173B57] leading-relaxed">${st[currentLang]}</p>
+        </div>
+      `).join('');
+    }
+
+    // Apply Language Switch
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      html.lang = lang;
+      html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggleLabel').textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+      // Update text content for data-i18n elements
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+
+      renderServices();
+      renderFreelancers();
+      renderSteps();
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove('modal-hidden', 'pointer-events-none');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('modal-hidden', 'pointer-events-none');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    window.openOrderModal = function (serviceId) {
+      const service = servicesData.find((s) => s.id === serviceId) || servicesData[0];
+      document.getElementById('orderServiceName').textContent = service[currentLang].title;
+      document.getElementById('orderServicePrice').textContent = `${service.price} JOD`;
+      document.getElementById('orderFeedback').classList.add('hidden');
+      document.getElementById('orderForm').reset();
+      openModal('orderModal');
+    };
+
+    window.openProfileModal = function (freelancerId) {
+      const f = freelancersData.find((item) => item.id === freelancerId);
+      if (!f) return;
+      const t = f[currentLang];
+      document.getElementById('profileModalAvatar').textContent = f.initials;
+      document.getElementById('profileModalName').textContent = t.name;
+      document.getElementById('profileModalMeta').textContent = `${t.role} • ${t.city}`;
+      document.getElementById('profileModalBio').textContent = t.bio;
+      document.getElementById('profileModalSkills').innerHTML = f.skills
+        .map((sk) => `<span class="px-3 py-1 rounded-full bg-[#F0F7F6] text-[#173B57] text-xs font-bold">${sk}</span>`).join('');
+      document.getElementById('profileModalPortfolio').innerHTML = t.portfolio
+        .map((item) => `
+          <div class="rounded-2xl bg-[#F7FAFC] border border-slate-200 p-4 flex flex-col items-center justify-center text-center min-h-[90px]">
+            <svg class="w-6 h-6 text-[#20A69A] mb-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159"/></svg>
+            <span class="text-xs font-bold text-[#173B57]">${item}</span>
+          </div>
+        `).join('');
+
+      document.getElementById('profileRequestBtn').onclick = () => {
+        closeModal('profileModal');
+        openOrderModal('logo');
+        document.getElementById('orderFreelancerSelect').value = f.id;
+      };
+      openModal('profileModal');
+    };
+
+    // Init Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      // Language Toggle
+      document.getElementById('langToggle').addEventListener('click', () => {
+        applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+      });
+
+      // Mobile Menu
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      // Service Category Filters
+      document.querySelectorAll('.service-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.service-filter').forEach((b) => {
+            b.className = 'service-filter px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-[#F7FAFC] text-[#173B57] hover:bg-[#F0F7F6] border border-slate-200 cursor-pointer';
+          });
+          btn.className = 'service-filter active px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-[#173B57] text-white shadow-sm cursor-pointer';
+          renderServices();
+        });
+      });
+
+      // Join Us Tabs
+      const tabBiz = document.getElementById('tabBusiness');
+      const tabFree = document.getElementById('tabFreelancer');
+      const formBiz = document.getElementById('formBusiness');
+      const formFree = document.getElementById('formFreelancer');
+      const joinFeedback = document.getElementById('joinFeedback');
+
+      tabBiz.addEventListener('click', () => {
+        tabBiz.className = 'join-tab py-3 px-4 rounded-xl text-sm font-bold transition-all bg-[#173B57] text-white shadow-sm cursor-pointer';
+        tabFree.className = 'join-tab py-3 px-4 rounded-xl text-sm font-bold transition-all text-[#173B57] hover:bg-white/70 cursor-pointer';
+        formBiz.classList.remove('hidden');
+        formFree.classList.add('hidden');
+        joinFeedback.classList.add('hidden');
+      });
+
+      tabFree.addEventListener('click', () => {
+        tabFree.className = 'join-tab py-3 px-4 rounded-xl text-sm font-bold transition-all bg-[#20A69A] text-white shadow-sm cursor-pointer';
+        tabBiz.className = 'join-tab py-3 px-4 rounded-xl text-sm font-bold transition-all text-[#173B57] hover:bg-white/70 cursor-pointer';
+        formFree.classList.remove('hidden');
+        formBiz.classList.add('hidden');
+        joinFeedback.classList.add('hidden');
+      });
+
+      // Demo Form Submissions
+      [formBiz, formFree].forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          joinFeedback.textContent = i18n[currentLang]['feedback.join'];
+          joinFeedback.classList.remove('hidden');
+          form.reset();
+        });
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fb = document.getElementById('contactFeedback');
+        fb.textContent = i18n[currentLang]['feedback.contact'];
+        fb.classList.remove('hidden');
+        e.target.reset();
+      });
+
+      document.getElementById('orderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fb = document.getElementById('orderFeedback');
+        fb.textContent = i18n[currentLang]['feedback.order'];
+        fb.classList.remove('hidden');
+      });
+
+      // Close Modals
+      document.querySelectorAll('[data-close-modal]').forEach((el) => {
+        el.addEventListener('click', () => closeModal(el.getAttribute('data-close-modal')));
+      });
+
+      // Scroll Reveal Observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // Initial render
+      applyLanguage('ar');
+    });
+  </script>
+</body>
+</html>
